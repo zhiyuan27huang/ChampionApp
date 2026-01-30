@@ -1,0 +1,261 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\components\\pages\\combattracker.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:components\\pages\\combattracker.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\icharaterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:icharaterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\migrations\\20260126221743_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:migrations\\20260126221743_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\herodice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:herodice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\charactercontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:charactercontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\components\\pages\\diceroller.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:components\\pages\\diceroller.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\components\\pages\\charactermanager.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:components\\pages\\charactermanager.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\efcharacterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:efcharacterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\character.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:character.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:components\\_imports.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\pages\\_host.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:pages\\_host.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\heromanageapp\\pages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9A87B7DD-F3C4-4BDF-AFC9-362D4C8A0424}|HeroManageApp.csproj|solutionrelative:pages\\index.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Index.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Pages\\Index.razor",
+              "RelativeDocumentMoniker": "Pages\\Index.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Pages\\Index.razor",
+              "RelativeToolTip": "Pages\\Index.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T22:55:21.407Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "_Host.cshtml",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Pages\\_Host.cshtml",
+              "RelativeDocumentMoniker": "Pages\\_Host.cshtml",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Pages\\_Host.cshtml",
+              "RelativeToolTip": "Pages\\_Host.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T22:53:21.687Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "Components\\Layout\\MainLayout.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T22:49:29.759Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Components\\_Imports.razor",
+              "RelativeDocumentMoniker": "Components\\_Imports.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Components\\_Imports.razor",
+              "RelativeToolTip": "Components\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T22:49:04.407Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-26T22:19:20.859Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "20260126221743_InitialCreate.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Migrations\\20260126221743_InitialCreate.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260126221743_InitialCreate.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Migrations\\20260126221743_InitialCreate.cs",
+              "RelativeToolTip": "Migrations\\20260126221743_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T22:17:44.222Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "HeroDice.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\HeroDice.cs",
+              "RelativeDocumentMoniker": "HeroDice.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\HeroDice.cs",
+              "RelativeToolTip": "HeroDice.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwIIAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T22:06:29.972Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DiceRoller.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Components\\Pages\\DiceRoller.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\DiceRoller.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Components\\Pages\\DiceRoller.razor",
+              "RelativeToolTip": "Components\\Pages\\DiceRoller.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T22:05:44.879Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "CharacterManager.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Components\\Pages\\CharacterManager.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\CharacterManager.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Components\\Pages\\CharacterManager.razor",
+              "RelativeToolTip": "Components\\Pages\\CharacterManager.razor",
+              "ViewState": "AgIAAGwAAAAAAAAAAAAAAJsAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T21:51:25.669Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CombatTracker.razor",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Components\\Pages\\CombatTracker.razor",
+              "RelativeDocumentMoniker": "Components\\Pages\\CombatTracker.razor",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Components\\Pages\\CombatTracker.razor",
+              "RelativeToolTip": "Components\\Pages\\CombatTracker.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T21:49:01.424Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "EFCharacterRepository.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\EFCharacterRepository.cs",
+              "RelativeDocumentMoniker": "EFCharacterRepository.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\EFCharacterRepository.cs",
+              "RelativeToolTip": "EFCharacterRepository.cs",
+              "ViewState": "AgIAAEMAAAAAAAAAAABRwEYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T21:38:19.725Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ICharaterRepository.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\ICharaterRepository.cs",
+              "RelativeDocumentMoniker": "ICharaterRepository.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\ICharaterRepository.cs",
+              "RelativeToolTip": "ICharaterRepository.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T21:20:34.838Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "CharacterContext.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\CharacterContext.cs",
+              "RelativeDocumentMoniker": "CharacterContext.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\CharacterContext.cs",
+              "RelativeToolTip": "CharacterContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T21:20:29.594Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Character.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Character.cs",
+              "RelativeDocumentMoniker": "Character.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Character.cs",
+              "RelativeToolTip": "Character.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAAAwwDMAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T21:20:10.29Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\HeroManageApp\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAQwDkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T21:15:27.244Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

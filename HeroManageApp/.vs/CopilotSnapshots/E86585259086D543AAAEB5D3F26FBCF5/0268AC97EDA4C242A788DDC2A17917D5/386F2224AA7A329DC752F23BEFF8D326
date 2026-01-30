@@ -1,0 +1,174 @@
+﻿@page "/combat"
+@inject ICharacterRepository Repo
+
+<h3>Segment: @currentSegment</h3>
+<button class="btn btn-secondary me-2" @onclick="NextSegment">Next Segment</button>
+<button class="btn btn-secondary" @onclick="PreviousSegment">Previous Segment</button>
+
+<hr />
+
+<h4>Acting this segment</h4>
+<ul>
+ @foreach (var c in allCharacters.Where(charact => charact.ActsInSegment(currentSegment)))
+ {
+ <li><strong>@c.Name</strong> is acting!</li>
+ }
+</ul>
+
+<hr />
+
+<h4>Character Statistics (editable)</h4>
+<p class="text-muted">Edit fields inline and click Save to persist changes to database.</p>
+<div class="mb-2">
+ <button class="btn btn-primary me-2" @onclick="SaveAll">Save All</button>
+ <button class="btn btn-outline-secondary" @onclick="ReloadCharacters">Reload (discard local edits)</button>
+</div>
+
+<table class="table table-bordered table-sm">
+ <thead class="table-light">
+ <tr>
+ <th>Name</th>
+ <th>STR</th>
+ <th>DEX</th>
+ <th>CON</th>
+ <th>INT</th>
+ <th>EGO</th>
+ <th>PRE</th>
+ <th>OCV</th>
+ <th>DCV</th>
+ <th>SPD</th>
+ <th>PD</th>
+ <th>ED</th>
+ <th>REC</th>
+ <th>END</th>
+ <th>STUN</th>
+ <th>BODY</th>
+ <th>Actions</th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var c in allCharacters)
+ {
+ var isActing = c.ActsInSegment(currentSegment);
+ <tr class="@(isActing ? "table-warning" : null)">
+ <td><input class="form-control form-control-sm" @bind="c.Name" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.STR" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.DEX" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.CON" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.INT" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.EGO" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.PRE" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.OCV" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.DCV" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.SPD" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.PD" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.ED" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.REC" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.END" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.STUN" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.BODY" /></td>
+ <td>
+ <button class="btn btn-success btn-sm me-1" @onclick="(() => SaveCharacter(c))">Save</button>
+ <button class="btn btn-outline-secondary btn-sm" @onclick="(() => ResetCharacter(c))">Reset</button>
+ </td>
+ </tr>
+ }
+ </tbody>
+</table>
+
+@if (!string.IsNullOrEmpty(statusMessage))
+{
+ <div class="alert alert-info">@statusMessage</div>
+}
+
+@code {
+ private int currentSegment =1;
+ private List<Character> allCharacters = new();
+ private string statusMessage = string.Empty;
+
+ protected override void OnInitialized() => allCharacters = Repo.Load();
+
+ private void NextSegment()
+ {
+ currentSegment = currentSegment >=12 ?1 : currentSegment +1;
+ }
+
+ private void PreviousSegment()
+ {
+ currentSegment = currentSegment <=1 ?12 : currentSegment -1;
+ }
+
+ private void SaveCharacter(Character c)
+ {
+ try
+ {
+ Repo.Save(new List<Character> { c });
+ statusMessage = $"Saved {c.Name}";
+ }
+ catch (Exception ex)
+ {
+ statusMessage = $"Error saving: {ex.Message}";
+ }
+ }
+
+ private void SaveAll()
+ {
+ try
+ {
+ Repo.Save(allCharacters);
+ statusMessage = "All characters saved.";
+ }
+ catch (Exception ex)
+ {
+ statusMessage = $"Error saving all: {ex.Message}";
+ }
+ }
+
+ private void ReloadCharacters()
+ {
+ // reload fresh no-tracking copies
+ allCharacters = Repo.Load();
+ statusMessage = "Reloaded characters from storage.";
+ }
+
+ // Reset an individual character by reloading that entity from DB and copying values back
+ private void ResetCharacter(Character c)
+ {
+ if (c.Id ==0)
+ {
+ // new unsaved entry - replace with default and reload
+ ReloadCharacters();
+ return;
+ }
+
+ var fresh = Repo.Load().FirstOrDefault(x => x.Id == c.Id);
+ if (fresh != null)
+ {
+ // copy properties to the existing instance so bindings stay intact
+ c.Name = fresh.Name;
+ c.STR = fresh.STR;
+ c.DEX = fresh.DEX;
+ c.CON = fresh.CON;
+ c.INT = fresh.INT;
+ c.EGO = fresh.EGO;
+ c.PRE = fresh.PRE;
+ c.OCV = fresh.OCV;
+ c.DCV = fresh.DCV;
+ c.OMCV = fresh.OMCV;
+ c.DMCV = fresh.DMCV;
+ c.SPD = fresh.SPD;
+ c.PD = fresh.PD;
+ c.ED = fresh.ED;
+ c.REC = fresh.REC;
+ c.END = fresh.END;
+ c.STUN = fresh.STUN;
+ c.BODY = fresh.BODY;
+ c.Power = fresh.Power;
+ c.Perks = fresh.Perks;
+ c.Skill = fresh.Skill;
+ c.Talents = fresh.Talents;
+ c.Complication = fresh.Complication;
+ statusMessage = $"Reset {fresh.Name}";
+ }
+ }
+}

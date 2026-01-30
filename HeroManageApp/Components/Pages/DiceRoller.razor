@@ -1,0 +1,80 @@
+﻿@page "/dice-roller"
+
+<PageTitle>Hero Dice Roller</PageTitle>
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Hero System Dice Roller</h3>
+        </div>
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label for="command" class="form-label">Command (e.g., 10N, 3/K, 2+1S2K)</label>
+                    <input type="text" id="command" class="form-control form-control-lg" 
+                           @bind="diceCommand" placeholder="Enter roll command..." />
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button class="btn btn-success btn-lg w-100" @onclick="HandleRoll">Roll Dice</button>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <div class="alert alert-danger mt-3">@errorMessage</div>
+            }
+
+            @if (lastResult.HasValue)
+            {
+                <hr />
+                <div class="row mt-4">
+                    <div class="col-sm-6 col-md-3">
+                        <div class="p-3 border bg-light text-center rounded">
+                            <h5 class="text-muted">BODY</h5>
+                            <h2 class="text-danger">@lastResult.Value.Body</h2>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-3">
+                        <div class="p-3 border bg-light text-center rounded">
+                            <h5 class="text-muted">STUN</h5>
+                            <h2 class="text-primary">@lastResult.Value.Stun</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 border bg-light rounded">
+                            <h5 class="text-muted text-center">KNOCKBACK</h5>
+                            <div class="d-flex justify-content-around">
+                                <div><small>1D</small> <br/> <strong>@lastResult.Value.Knockback1D m</strong></div>
+                                <div><small>2D</small> <br/> <strong>@lastResult.Value.Knockback2D m</strong></div>
+                                <div><small>3D</small> <br/> <strong>@lastResult.Value.Knockback3D m</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private string diceCommand = "";
+    private string errorMessage = "";
+    private HeroDice.DamageResult? lastResult;
+    private HeroDice roller = new HeroDice();
+
+    private void HandleRoll()
+    {
+        try
+        {
+            errorMessage = "";
+            if (string.IsNullOrWhiteSpace(diceCommand)) return;
+
+            lastResult = roller.Roll(diceCommand);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+            lastResult = null;
+        }
+    }
+}

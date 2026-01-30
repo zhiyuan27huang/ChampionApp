@@ -1,0 +1,125 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Text.RegularExpressions;
+
+namespace Champion_Roleplaying_Project
+{
+    internal class HeroDice
+    {
+        private static Random random = new Random();
+        public struct DamageResult
+        {
+            public int Body;
+            public int Stun;
+        }
+        //the output will be this struct.
+        public DamageResult Roll(string command)//this is the main function to call
+        {
+            string cmd=command.ToUpper().Trim();
+            //Match the Killing damage format
+            Match killingMatch = Regex.Match(cmd, @"^(\d+(\.\d+)?)K(\d+)S([-+]?\d+)?$");
+            if (killingMatch.Success == true)
+            {
+                double diceCount = double.Parse(killingMatch.Groups[1].Value);
+                int sides = int.Parse(killingMatch.Groups[3].Value);
+                int stunMod = int.Parse(killingMatch.Groups[4].Value); ;
+                return CalculateKilling(diceCount, sides, stunMod, cmd);
+            }
+            //Match the Normal damage format
+            Match normalMatch = Regex.Match(cmd, @"^(\d+(\.\d+)?)D(\d+)$");
+            if (normalMatch.Success == true)
+            {
+                double diceCount = double.Parse(normalMatch.Groups[1].Value);
+                int sides = int.Parse(normalMatch.Groups[3].Value);
+                return CalculateNormal(diceCount, sides, cmd);
+            }
+            throw new ArgumentException("Invalid command format.");
+        }
+
+        private DamageResult CalculateNormal(double diceCount, int sides, string cmd)
+        {
+            //split the dice count into interger and decimal
+            int fullDiceAmount = (int)Math.Floor(diceCount);
+            bool needsHalfDie = false;
+            if (diceCount %1 != 0)
+            {
+                needsHalfDie = true;
+            }
+            List<int> allRolls = new List<int>();
+            int totalStun = 0;
+            int totalBody = 0;
+            //Roll full dice
+            for (int i=0; i < fullDiceAmount; i++)
+            {
+                int roll = random.Next(1, sides + 1);
+                allRolls.Add(roll);
+                totalStun += roll;
+                if (roll == 1)
+                {
+                    totalBody += 0;
+                }else if (roll == 6)//if it's a 6 on a d6
+                {
+                    totalBody = totalBody + 2;
+                }
+                else// if it's 2,3,4,5
+                {
+                    totalBody=totalBody +1;
+                }
+            }
+            //now handle the half-die if there is any
+            int halfDieValue = 0;
+            if (needsHalfDie)
+            {
+                halfDieValue = random.Next(1, (sides / 2) + 1);
+                totalStun = totalStun + halfDieValue;
+                //half-die Body: 1=0, 2-3=1
+                if (halfDieValue > 1)
+                {
+                    totalBody += 1;
+                }
+            }
+            DamageResult result = new DamageResult();
+            result.Body = totalBody;
+            result.Stun = totalStun;
+            return result;
+        }
+        private DamageResult CalculateKilling(double diceCount, int sides, int stunMod, string cmd)
+        {
+            int fullDiceAmount = (int)Math.Floor(diceCount);
+            bool needsHalfDie = false;
+            if (diceCount % 1 != 0)
+            {
+                needsHalfDie = true;
+            }
+            List<int> allRolls = new List<int>();
+            int totalBody = 0;
+            for (int i=0; i < fullDiceAmount; i++)
+            {
+                int roll = random.Next(1, sides + 1);
+                allRolls.Add(roll);
+                totalBody += roll;//total body is the total sum of the dice
+            }
+
+            //now handle the half-die if there is any
+            int halfDieValue = 0;
+            if (needsHalfDie)
+            {
+                halfDieValue = random.Next(1, (sides / 2) + 1);
+                totalBody += halfDieValue;
+            }
+
+            //Calculate the Stun
+            int randomMultiplier = random.Next(1, 4); //standard 1d3
+            int finalMultiplier = randomMultiplier + stunMod;
+            int totalStun = totalBody * finalMultiplier;
+
+            DamageResult result = new DamageResult();
+            result.Body = totalBody;
+            result.Stun = totalStun;
+            return result;
+        }
+    }
+}

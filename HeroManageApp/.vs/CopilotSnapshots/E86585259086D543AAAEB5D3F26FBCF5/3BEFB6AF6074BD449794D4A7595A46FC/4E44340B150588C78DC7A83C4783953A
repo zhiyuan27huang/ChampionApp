@@ -1,0 +1,48 @@
+﻿using HeroManageApp.Components;
+using Microsoft.EntityFrameworkCore;
+
+namespace HeroManageApp
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+            //add services to the container
+            builder.Services.AddRazorComponents()
+                .AddInteractiveServerComponents();
+
+            // Add Razor Pages so we can serve a host page for the Blazor app
+            builder.Services.AddRazorPages();
+
+            //add database
+            builder.Services.AddDbContext<CharacterContext>();
+
+            //add repository
+            builder.Services.AddScoped<ICharacterRepository, EFCharacterRepository>();
+
+            var app = builder.Build();
+
+            // Configure the HTTP request pipeline.
+            if (!app.Environment.IsDevelopment())
+            {
+                app.UseExceptionHandler("/Error", createScopeForErrors: true);
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+            app.UseStaticFiles();
+            app.UseAntiforgery();
+
+            app.MapRazorComponents<App>()
+                .AddInteractiveServerRenderMode(); // This enables the "Server" logic
+
+            // Serve the Blazor app for the root URL by falling back to the host page
+            app.MapFallbackToPage("/_Host");
+
+            app.Run();
+        }
+    }
+}
+
+

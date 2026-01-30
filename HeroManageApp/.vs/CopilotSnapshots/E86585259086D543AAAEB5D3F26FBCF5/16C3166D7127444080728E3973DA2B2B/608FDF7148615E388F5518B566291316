@@ -1,0 +1,126 @@
+﻿@page "/characters"
+@inject ICharacterRepository Repo
+@using Microsoft.AspNetCore.Components.Forms
+
+<h3>Character Management</h3>
+
+<EditForm Model="newChar" OnValidSubmit="HandleSave">
+    <div class="mb-2">
+        <InputText @bind-Value="newChar.Name" placeholder="Name" class="form-control" />
+    </div>
+    <div class="row">
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.STR" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.DEX" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.CON" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.INT" class="form-control" /></div>
+    </div>
+    <div class="row mt-2">
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.EGO" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.PRE" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.OCV" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.DCV" class="form-control" /></div>
+    </div>
+    <div class="row mt-2">
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.SPD" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.PD" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.ED" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.REC" class="form-control" /></div>
+    </div>
+    <div class="row mt-2">
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.END" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.STUN" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.BODY" class="form-control" /></div>
+        <div class="col-md-3"><InputText @bind-Value="newChar.Power" class="form-control" /></div>
+    </div>
+    <div class="row mt-2">
+        <div class="col-md-4"><InputText @bind-Value="newChar.Perks" class="form-control" /></div>
+        <div class="col-md-4"><InputText @bind-Value="newChar.Skill" class="form-control" /></div>
+        <div class="col-md-4"><InputText @bind-Value="newChar.Talents" class="form-control" /></div>
+    </div>
+    <div class="mt-2">
+        <button class="btn btn-primary" type="submit">Add Character</button>
+    </div>
+</EditForm>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>STR</th>
+            <th>DEX</th>
+            <th>CON</th>
+            <th>INT</th>
+            <th>EGO</th>
+            <th>PRE</th>
+            <th>OCV</th>
+            <th>DCV</th>
+            <th>SPD</th>
+            <th>PD</th>
+            <th>ED</th>
+            <th>REC</th>
+            <th>END</th>
+            <th>STUN</th>
+            <th>BODY</th>
+            <th>Power</th>
+            <th>Perks</th>
+            <th>Skill</th>
+            <th>Talents</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in allCharacters)
+        {
+            <tr>
+                <td>@c.Name</td>
+                <td>@c.STR</td>
+                <td>@c.DEX</td>
+                <td>@c.CON</td>
+                <td>@c.INT</td>
+                <td>@c.EGO</td>
+                <td>@c.PRE</td>
+                <td>@c.OCV</td>
+                <td>@c.DCV</td>
+                <td>@c.SPD</td>
+                <td>@c.PD</td>
+                <td>@c.ED</td>
+                <td>@c.REC</td>
+                <td>@c.END</td>
+                <td>@c.STUN</td>
+                <td>@c.BODY</td>
+                <td>@c.Power</td>
+                <td>@c.Perks</td>
+                <td>@c.Skill</td>
+                <td>@c.Talents</td>
+                <td>
+                    <button class="btn btn-danger btn-sm" @onclick="(() => DeleteCharacter(c.Id))">Delete</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private Character newChar = new();
+    private List<Character> allCharacters = new();
+
+    protected override void OnInitialized()
+    {
+        allCharacters = Repo.Load();
+    }
+
+    private void HandleSave()
+    {
+        Repo.Save(new List<Character> { newChar });
+        allCharacters = Repo.Load(); // Refresh list
+        newChar = new(); // Reset form
+        StateHasChanged();
+    }
+
+    private void DeleteCharacter(int id)
+    {
+        Repo.Delete(id);
+        allCharacters = Repo.Load();
+        StateHasChanged();
+    }
+}

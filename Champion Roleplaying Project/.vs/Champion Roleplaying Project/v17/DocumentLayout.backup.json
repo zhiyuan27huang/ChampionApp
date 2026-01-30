@@ -1,0 +1,308 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\migrations\\efcharacterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:migrations\\efcharacterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\character.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:character.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\icharaterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:icharaterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\combatengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:combatengine.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\jsonfilecharacterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:jsonfilecharacterrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\bin\\Debug\\net8.0\\characters.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:bin\\Debug\\net8.0\\characters.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\charactercontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:charactercontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\herodice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:herodice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/RPGCharacterDb/True/SqlTable/dbo.Characters.sql||{0058A1F7-65F3-4DB9-B3D0-CA7E64DD73CD}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\migrations\\20260122015648_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:migrations\\20260122015648_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\talents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:talents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\complication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:complication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\limitation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:limitation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\advantages.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:advantages.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\power.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:power.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\perks.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:perks.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|c:\\users\\zhiyu\\source\\repos\\consoleapp1\\champion roleplaying project\\skill.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D9AAA19F-0BBC-4AE8-80BA-D3FC09FE339E}|Champion Roleplaying Project.csproj|solutionrelative:skill.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "dbo.Characters.sql",
+              "DocumentMoniker": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/RPGCharacterDb/True/SqlTable/dbo.Characters.sql",
+              "ToolTip": "ViewDataWindow_MSSQL__/_localdb__MSSQLLocalDB/RPGCharacterDb/True/SqlTable/dbo.Characters.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-01-22T15:48:21.182Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "EFCharacterRepository.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Migrations\\EFCharacterRepository.cs",
+              "RelativeDocumentMoniker": "Migrations\\EFCharacterRepository.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Migrations\\EFCharacterRepository.cs",
+              "RelativeToolTip": "Migrations\\EFCharacterRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-22T01:58:10.897Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "20260122015648_InitialCreate.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Migrations\\20260122015648_InitialCreate.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260122015648_InitialCreate.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Migrations\\20260122015648_InitialCreate.cs",
+              "RelativeToolTip": "Migrations\\20260122015648_InitialCreate.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-22T01:56:49.725Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CharacterContext.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\CharacterContext.cs",
+              "RelativeDocumentMoniker": "CharacterContext.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\CharacterContext.cs",
+              "RelativeToolTip": "CharacterContext.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAsAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-22T01:53:16.777Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "characters.json",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\bin\\Debug\\net8.0\\characters.json",
+              "RelativeDocumentMoniker": "bin\\Debug\\net8.0\\characters.json",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\bin\\Debug\\net8.0\\characters.json",
+              "RelativeToolTip": "bin\\Debug\\net8.0\\characters.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-15T18:55:41.446Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ICharaterRepository.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\ICharaterRepository.cs",
+              "RelativeDocumentMoniker": "ICharaterRepository.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\ICharaterRepository.cs",
+              "RelativeToolTip": "ICharaterRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-15T17:37:17.134Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "JsonFileCharacterRepository.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\JsonFileCharacterRepository.cs",
+              "RelativeDocumentMoniker": "JsonFileCharacterRepository.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\JsonFileCharacterRepository.cs",
+              "RelativeToolTip": "JsonFileCharacterRepository.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAYwDUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-15T17:33:14.477Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Talents.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Talents.cs",
+              "RelativeDocumentMoniker": "Talents.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Talents.cs",
+              "RelativeToolTip": "Talents.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-14T14:32:49.892Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Skill.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Skill.cs",
+              "RelativeDocumentMoniker": "Skill.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Skill.cs",
+              "RelativeToolTip": "Skill.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-14T14:32:49.734Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Perks.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Perks.cs",
+              "RelativeDocumentMoniker": "Perks.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Perks.cs",
+              "RelativeToolTip": "Perks.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-14T14:32:49.525Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Complication.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Complication.cs",
+              "RelativeDocumentMoniker": "Complication.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Complication.cs",
+              "RelativeToolTip": "Complication.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAIBJwAgAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-14T14:21:19.005Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CombatEngine.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\CombatEngine.cs",
+              "RelativeDocumentMoniker": "CombatEngine.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\CombatEngine.cs",
+              "RelativeToolTip": "CombatEngine.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwCMAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T15:25:18.662Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Limitation.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Limitation.cs",
+              "RelativeDocumentMoniker": "Limitation.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Limitation.cs",
+              "RelativeToolTip": "Limitation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAswAgAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T15:40:18.692Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Advantages.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Advantages.cs",
+              "RelativeDocumentMoniker": "Advantages.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Advantages.cs",
+              "RelativeToolTip": "Advantages.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAgwAgAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T15:24:40.07Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Power.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Power.cs",
+              "RelativeDocumentMoniker": "Power.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Power.cs",
+              "RelativeToolTip": "Power.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAiwAgAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T15:23:52.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Character.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Character.cs",
+              "RelativeDocumentMoniker": "Character.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Character.cs",
+              "RelativeToolTip": "Character.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T15:21:28.057Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "HeroDice.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\HeroDice.cs",
+              "RelativeDocumentMoniker": "HeroDice.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\HeroDice.cs",
+              "RelativeToolTip": "HeroDice.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAkAAAAEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T01:23:08.403Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\zhiyu\\source\\repos\\ConsoleApp1\\Champion Roleplaying Project\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAEoAAAAAAAAAAAAAAFYAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-08T01:21:05.753Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

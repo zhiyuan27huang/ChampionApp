@@ -1,0 +1,37 @@
+﻿@page "/characters"
+@inject ICharacterRepository Repo
+@using Microsoft.AspNetCore.Components.Forms
+
+<h3>Character Management</h3>
+
+<EditForm Model="newChar" OnValidSubmit="HandleSave">
+    <InputText @bind-value="newChar.Name" placeholder="Name" />
+    <InputNumber @bind-value="newChar.SPD" placeholder="SPD" />
+    <button type="submit">Add Character</button>
+</EditForm>
+
+<table class="table">
+    <thead>
+        <tr><th>Name</th><th>SPD</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var c in allCharacters) {
+            <tr><td>@c.Name</td><td>@c.SPD</td></tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private Character newChar = new();
+    private List<Character> allCharacters = new();
+
+    protected override void OnInitialized() {
+        allCharacters = Repo.Load();
+    }
+
+    private void HandleSave() {
+        Repo.Save(new List<Character> { newChar });
+        allCharacters = Repo.Load(); // Refresh list
+        newChar = new(); // Reset form
+    }
+}

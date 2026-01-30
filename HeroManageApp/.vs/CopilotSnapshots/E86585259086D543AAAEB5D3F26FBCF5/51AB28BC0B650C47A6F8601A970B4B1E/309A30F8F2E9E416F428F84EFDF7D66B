@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+
+namespace HeroManageApp
+{
+    // The DbContext is the main EF Core class that represents a session with the database.
+    // It exposes DbSet<T> properties for each entity type and provides configuration points
+    // such as connection string and model-building.
+    public class CharacterContext : DbContext
+    {
+        // DbSet that represents the Characters table in the database. Query and change via this property.
+        public DbSet<Character> Characters { get; set; }
+
+        // OnConfiguring is called when no DbContextOptions are provided externally. This sets
+        // the default connection string and provider (SQL Server LocalDB in this case).
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            // Use SQL Server with a LocalDB instance and a database named RPGCharacterDb.
+            // In production scenarios you would provide this via configuration and secure secrets.
+            optionsBuilder.UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=RPGCharacterDb;Trusted_Connection=True;");
+        }
+    }
+}

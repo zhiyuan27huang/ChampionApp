@@ -1,0 +1,65 @@
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace HeroManageApp
+{
+    // Repository implementation that stores and retrieves Character entities using Entity Framework Core
+    public class EFCharacterRepository : ICharacterRepository
+    {
+        private readonly CharacterContext _context;
+
+        // Constructor receives the DbContext from DI. CharacterContext is registered in Program.cs.
+        // Using DI ensures the DbContext lifetime is managed by the framework and configured properly.
+        public EFCharacterRepository(CharacterContext context)
+        {
+            _context = context;
+        }
+
+        // Save a list of characters. This method handles both create and update operations.
+        public void Save(List<Character> characters)
+        {
+            // Loop through each Character provided
+            foreach (var character in characters)
+            {
+                // If the Id is0, EF treats it as a new entity that needs to be added.
+                if (character.Id ==0)
+                {
+                    _context.Characters.Add(character); // Mark entity for insertion
+                }
+                else
+                {
+                    // For an existing entity, attach and mark as modified so EF updates it in the DB
+                    _context.Characters.Update(character);
+                }
+            }
+
+            // Persist all pending changes to the database. This executes the SQL INSERT/UPDATE commands.
+            _context.SaveChanges();
+            Console.WriteLine("Characters saved to database.");
+        }
+
+        // Load returns a list of Character objects. Using AsNoTracking gives plain POCOs that
+        // the caller can freely modify without affecting the EF change tracker.
+        public List<Character> Load()
+        {
+            Console.WriteLine("Characters loaded from database.");
+            return _context.Characters.AsNoTracking().ToList();
+        }
+
+        // A simple description used for diagnostics or UI messages about storage type.
+        public string GetStorageDescription()
+        {
+            return "Entity Framework Database Storage";
+        }
+
+        // Delete a character by primary key. Uses Find which checks the context first and then the DB.
+        public void Delete(int id)
+        {
+            var entity = _context.Characters.Find(id);
+            if (entity != null)
+            {
+                _context.Characters.Remove(entity); // Mark entity for deletion
+                _context.SaveChanges(); // Persist the delete to the DB
+            }
+        }
+    }
+}

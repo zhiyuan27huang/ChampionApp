@@ -1,0 +1,162 @@
+﻿@page "/characters"
+@inject ICharacterRepository Repo
+@using Microsoft.AspNetCore.Components.Forms
+
+<!-- Page title -->
+<h3>Character Management</h3>
+
+<!-- EditForm provides validation and binds to the 'newChar' model. OnValidSubmit triggers HandleSave. -->
+<EditForm Model="newChar" OnValidSubmit="HandleSave">
+    <div class="mb-2">
+        <!-- InputText bound to newChar.Name (two-way binding) -->
+        <InputText @bind-Value="newChar.Name" placeholder="Name" class="form-control" />
+    </div>
+
+    <!-- Row of numeric inputs for core stats (STR, DEX, CON, INT) -->
+    <div class="row">
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.STR" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.DEX" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.CON" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.INT" class="form-control" /></div>
+    </div>
+
+    <!-- Additional stat rows: EGO, PRE, OCV, DCV -->
+    <div class="row mt-2">
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.EGO" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.PRE" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.OCV" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.DCV" class="form-control" /></div>
+    </div>
+
+    <!-- Movement and defenses (SPD, PD, ED, REC) -->
+    <div class="row mt-2">
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.SPD" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.PD" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.ED" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.REC" class="form-control" /></div>
+    </div>
+
+    <!-- Endurance, stun, body, and a free-text power field -->
+    <div class="row mt-2">
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.END" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.STUN" class="form-control" /></div>
+        <div class="col-md-3"><InputNumber @bind-Value="newChar.BODY" class="form-control" /></div>
+        <div class="col-md-3"><InputText @bind-Value="newChar.Power" class="form-control" /></div>
+    </div>
+
+    <!-- Perks, Skill, Talents as text fields -->
+    <div class="row mt-2">
+        <div class="col-md-4"><InputText @bind-Value="newChar.Perks" class="form-control" /></div>
+        <div class="col-md-4"><InputText @bind-Value="newChar.Skill" class="form-control" /></div>
+        <div class="col-md-4"><InputText @bind-Value="newChar.Talents" class="form-control" /></div>
+    </div>
+
+    <!-- Submit button for creating the new character -->
+    <div class="mt-2">
+        <button class="btn btn-primary" type="submit">Add Character</button>
+    </div>
+</EditForm>
+
+<!-- Table displays all saved characters. Each row shows the character statistics for review and deletion. -->
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>STR</th>
+            <th>DEX</th>
+            <th>CON</th>
+            <th>INT</th>
+            <th>EGO</th>
+            <th>PRE</th>
+            <th>OCV</th>
+            <th>DCV</th>
+            <th>SPD</th>
+            <th>PD</th>
+            <th>ED</th>
+            <th>REC</th>
+            <th>END</th>
+            <th>STUN</th>
+            <th>BODY</th>
+            <th>Power</th>
+            <th>Perks</th>
+            <th>Skill</th>
+            <th>Talents</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in allCharacters)
+        {
+            <tr>
+                <!-- Display each property of the character in a table cell -->
+                <td>@c.Name</td>
+                <td>@c.STR</td>
+                <td>@c.DEX</td>
+                <td>@c.CON</td>
+                <td>@c.INT</td>
+                <td>@c.EGO</td>
+                <td>@c.PRE</td>
+                <td>@c.OCV</td>
+                <td>@c.DCV</td>
+                <td>@c.SPD</td>
+                <td>@c.PD</td>
+                <td>@c.ED</td>
+                <td>@c.REC</td>
+                <td>@c.END</td>
+                <td>@c.STUN</td>
+                <td>@c.BODY</td>
+                <td>@c.Power</td>
+                <td>@c.Perks</td>
+                <td>@c.Skill</td>
+                <td>@c.Talents</td>
+                <td>
+                    <!-- Delete button calls DeleteCharacter with the entity's primary key -->
+                    <button class="btn btn-danger btn-sm" @onclick="(() => DeleteCharacter(c.Id))">Delete</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    // The model bound to the add form. Initialized to a blank character so inputs show defaults.
+    private Character newChar = new();
+
+    // Local cache of characters shown in the table. Loaded from the repository on init.
+    private List<Character> allCharacters = new();
+
+    // On component initialization, load all characters from storage into memory.
+    protected override void OnInitialized()
+    {
+        allCharacters = Repo.Load();
+    }
+
+    // HandleSave is invoked when the EditForm submits. It persists the new character and refreshes the table.
+    private void HandleSave()
+    {
+        // Save will add or update as needed based on Id==0
+        Repo.Save(new List<Character> { newChar });
+
+        // Refresh the in-memory list from the repository to get database-assigned Ids and any defaults.
+        allCharacters = Repo.Load(); // Refresh list
+
+        // Reset the form model to a new instance so the inputs are cleared
+        newChar = new(); // Reset form
+
+        // Trigger the Blazor renderer to update the UI (usually not required here but explicit).
+        StateHasChanged();
+    }
+
+    // Delete a character by Id then reload the list so UI reflects changes.
+    private void DeleteCharacter(int id)
+    {
+        // Ask repository to remove entity from database
+        Repo.Delete(id);
+
+        // Reload the list after deletion
+        allCharacters = Repo.Load();
+
+        // Ask Blazor to re-render the page with the updated list
+        StateHasChanged();
+    }
+}

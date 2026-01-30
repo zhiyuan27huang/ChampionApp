@@ -1,0 +1,211 @@
+﻿@page "/combat"
+@inject ICharacterRepository Repo
+
+<!-- Page header showing the current combat segment -->
+<h3>Segment: @currentSegment</h3>
+
+<!-- Buttons to navigate segments. These call NextSegment/PreviousSegment in the code-behind. -->
+<button class="btn btn-secondary me-2" @onclick="NextSegment">Next Segment</button>
+<button class="btn btn-secondary" @onclick="PreviousSegment">Previous Segment</button>
+
+<hr />
+
+<h4>Acting this segment</h4>
+<!--
+ The list below filters characters by the current segment using the Character.ActsInSegment method.
+ This is a read-only display that highlights which characters should act during this segment.
+ -->
+<ul>
+ @foreach (var c in allCharacters.Where(charact => charact.ActsInSegment(currentSegment)))
+ {
+ <li><strong>@c.Name</strong> is acting!</li>
+ }
+</ul>
+
+<hr />
+
+<h4>Character Statistics (editable)</h4>
+<p class="text-muted">Edit fields inline and click Save to persist changes to database.</p>
+<!--
+ Save All: persists all edited characters to the repository (EF will insert or update by Id).
+ Reload: discards local edits and reloads data from storage (the repository Load method).
+ -->
+<div class="mb-2">
+ <button class="btn btn-primary me-2" @onclick="SaveAll">Save All</button>
+ <button class="btn btn-outline-secondary" @onclick="ReloadCharacters">Reload (discard local edits)</button>
+</div>
+
+<!--
+ Editable table: each cell binds directly to properties on the Character instances in allCharacters.
+ Using InputNumber/InputText components ensures two-way binding and appropriate input types.
+ Acting rows are highlighted with a special CSS class (table-warning) for quick identification.
+ -->
+<table class="table table-bordered table-sm">
+ <thead class="table-light">
+ <tr>
+ <th>Name</th>
+ <th>STR</th>
+ <th>DEX</th>
+ <th>CON</th>
+ <th>INT</th>
+ <th>EGO</th>
+ <th>PRE</th>
+ <th>OCV</th>
+ <th>DCV</th>
+ <th>SPD</th>
+ <th>PD</th>
+ <th>ED</th>
+ <th>REC</th>
+ <th>END</th>
+ <th>STUN</th>
+ <th>BODY</th>
+ <th>Actions</th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var c in allCharacters)
+ {
+ var isActing = c.ActsInSegment(currentSegment);
+ <tr class="@(isActing ? "table-warning" : null)">
+ <!-- Bind inputs directly to the character instance so edits modify the in-memory object. -->
+ <td><input class="form-control form-control-sm" @bind="c.Name" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.STR" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.DEX" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.CON" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.INT" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.EGO" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.PRE" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.OCV" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.DCV" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.SPD" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.PD" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.ED" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.REC" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.END" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.STUN" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.BODY" /></td>
+ <td>
+ <!--
+ Per-row Save: calls SaveCharacter which persists only that single character to the repository.
+ Reset: reverts the in-memory character properties to the latest values from the database.
+ Note: Reset copies values into the existing object instance to preserve UI bindings.
+ -->
+ <button class="btn btn-success btn-sm me-1" @onclick="(() => SaveCharacter(c))">Save</button>
+ <button class="btn btn-outline-secondary btn-sm" @onclick="(() => ResetCharacter(c))">Reset</button>
+ </td>
+ </tr>
+ }
+ </tbody>
+</table>
+
+@if (!string.IsNullOrEmpty(statusMessage))
+{
+ <!-- statusMessage displays operation results such as 'Saved' or 'Reloaded' -->
+ <div class="alert alert-info">@statusMessage</div>
+}
+
+@code {
+ // currentSegment: tracks which combat segment is active (1..12 typical in Hero System)
+ private int currentSegment =1;
+
+ // allCharacters: in-memory list of characters loaded from repository. Mutations are local until saved.
+ private List<Character> allCharacters = new();
+
+ // statusMessage: small feedback area for user actions (save/reload/reset)
+ private string statusMessage = string.Empty;
+
+ // OnInitialized: load characters when component initializes. Repo.Load returns no-tracking copies.
+ protected override void OnInitialized() => allCharacters = Repo.Load();
+
+ // NextSegment increments the segment (wraps to1 after12). Called by Next button.
+ private void NextSegment()
+ {
+ currentSegment = currentSegment >=12 ?1 : currentSegment +1;
+ }
+
+ // PreviousSegment decrements the segment (wraps to12 before1). Called by Previous button.
+ private void PreviousSegment()
+ {
+ currentSegment = currentSegment <=1 ?12 : currentSegment -1;
+ }
+
+ // SaveCharacter: persist a single character. Exceptions are caught and shown in statusMessage.
+ private void SaveCharacter(Character c)
+ {
+ try
+ {
+ // Repo.Save will insert or update based on the entity Id
+ Repo.Save(new List<Character> { c });
+ statusMessage = $"Saved {c.Name}";
+ }
+ catch (Exception ex)
+ {
+ statusMessage = $"Error saving: {ex.Message}";
+ }
+ }
+
+ // SaveAll: persist the entire in-memory list. Useful after bulk edits.
+ private void SaveAll()
+ {
+ try
+ {
+ Repo.Save(allCharacters);
+ statusMessage = "All characters saved.";
+ }
+ catch (Exception ex)
+ {
+ statusMessage = $"Error saving all: {ex.Message}";
+ }
+ }
+
+ // ReloadCharacters: discard local unsaved changes by reloading fresh copies from the repo.
+ private void ReloadCharacters()
+ {
+ // Repo.Load returns AsNoTracking results — replace the list to get fresh values
+ allCharacters = Repo.Load();
+ statusMessage = "Reloaded characters from storage.";
+ }
+
+ // ResetCharacter: restore a single character's properties from the database copy.
+ // Copying into the existing instance preserves the object reference bound to the UI input controls.
+ private void ResetCharacter(Character c)
+ {
+ if (c.Id ==0)
+ {
+ // Unsaved local character: reload entire list to drop it
+ ReloadCharacters();
+ return;
+ }
+
+ // Load a fresh copy for this specific Id
+ var fresh = Repo.Load().FirstOrDefault(x => x.Id == c.Id);
+ if (fresh != null)
+ {
+ // Copy each property so bindings keep pointing at the same object instance
+ c.Name = fresh.Name;
+ c.STR = fresh.STR;
+ c.DEX = fresh.DEX;
+ c.CON = fresh.CON;
+ c.INT = fresh.INT;
+ c.EGO = fresh.EGO;
+ c.PRE = fresh.PRE;
+ c.OCV = fresh.OCV;
+ c.DCV = fresh.DCV;
+ c.OMCV = fresh.OMCV;
+ c.DMCV = fresh.DMCV;
+ c.SPD = fresh.SPD;
+ c.PD = fresh.PD;
+ c.ED = fresh.ED;
+ c.REC = fresh.REC;
+ c.END = fresh.END;
+ c.STUN = fresh.STUN;
+ c.BODY = fresh.BODY;
+ c.Power = fresh.Power;
+ c.Perks = fresh.Perks;
+ c.Skill = fresh.Skill;
+ c.Talents = fresh.Talents;
+ c.Complication = fresh.Complication;
+ statusMessage = $"Reset {fresh.Name}";
+ }
+ }
+}

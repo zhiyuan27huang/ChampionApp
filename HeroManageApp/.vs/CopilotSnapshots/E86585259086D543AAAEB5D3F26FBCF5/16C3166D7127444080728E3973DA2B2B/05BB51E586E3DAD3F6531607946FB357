@@ -1,0 +1,24 @@
+﻿@page "/combat"
+@inject ICharacterRepository Repo
+
+<h3>Segment: @currentSegment</h3>
+<button @onclick="NextSegment">Next Segment</button>
+
+<ul>
+    @foreach (var c in allCharacters.Where(charact => charact.ActsInSegment(currentSegment)))
+    {
+        <li><strong>@c.Name</strong> is acting!</li>
+    }
+</ul>
+
+@code {
+    private int currentSegment = 1;
+    private List<Character> allCharacters = new();
+
+    protected override void OnInitialized() => allCharacters = Repo.Load();
+
+    private void NextSegment()
+    {
+        currentSegment = currentSegment >= 12 ? 1 : currentSegment + 1;
+    }
+}

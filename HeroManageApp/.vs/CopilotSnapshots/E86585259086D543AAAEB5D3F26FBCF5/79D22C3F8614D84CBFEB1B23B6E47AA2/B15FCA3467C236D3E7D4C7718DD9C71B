@@ -1,0 +1,54 @@
+﻿using Microsoft.EntityFrameworkCore;
+namespace HeroManageApp
+{
+    public class EFCharacterRepository : ICharacterRepository
+    {
+        private readonly CharacterContext _context;
+
+        // Use DI to get the CharacterContext
+        public EFCharacterRepository(CharacterContext context)
+        {
+            _context = context;
+        }
+
+        public void Save(List<Character> characters)
+        {
+            foreach (var character in characters)
+            {
+                if (character.Id ==0)
+                {
+                    _context.Characters.Add(character); // New character
+                }
+                else
+                {
+                    _context.Characters.Update(character); // Existing character
+                }
+            }
+
+            _context.SaveChanges();
+            Console.WriteLine($"Characters saved to database.");
+        }
+
+        public List<Character> Load()
+        {
+            Console.WriteLine($"Characters loaded from database.");
+            // Return no-tracking copies so callers can edit and then explicitly save
+            return _context.Characters.AsNoTracking().ToList();
+        }
+
+        public string GetStorageDescription()
+        {
+            return "Entity Framework Database Storage";
+        }
+
+        public void Delete(int id)
+        {
+            var entity = _context.Characters.Find(id);
+            if (entity != null)
+            {
+                _context.Characters.Remove(entity);
+                _context.SaveChanges();
+            }
+        }
+    }
+}

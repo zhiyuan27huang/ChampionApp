@@ -1,0 +1,289 @@
+﻿@page "/combat"
+@inject ICharacterRepository Repo
+
+<!-- Header: current combat segment -->
+<h3>Segment: @currentSegment</h3>
+<div class="mb-2">
+ <button class="btn btn-secondary me-2" @onclick="PreviousSegment">Previous Segment</button>
+ <button class="btn btn-secondary" @onclick="NextSegment">Next Segment</button>
+</div>
+
+<hr />
+
+<!-- Acting list: computed from the roster (characters that are currently in this battle)
+ and which act in the current segment based on their SPD (ActsInSegment).
+ This preserves the original behavior but scoped to only characters that are part of the battle. -->
+<h4>Acting this segment</h4>
+<ul>
+ @foreach (var c in roster.Where(charact => charact.ActsInSegment(currentSegment)))
+ {
+ <li><strong>@c.Name</strong> is acting!</li>
+ }
+</ul>
+
+<hr />
+
+<div class="row">
+ <!-- Left column: All characters in database (available to add to the battle roster) -->
+ <div class="col-md-4">
+ <h5>Available Characters (database)</h5>
+ <p class="text-muted">Characters loaded from DB. Click Add to include them in the battle roster.</p>
+ <table class="table table-sm">
+ <thead>
+ <tr><th>Name</th><th></th></tr>
+ </thead>
+ <tbody>
+ @foreach (var c in allCharacters)
+ {
+ <tr>
+ <td>@c.Name</td>
+ <td>
+ <button class="btn btn-sm btn-outline-primary" @onclick="(() => AddToRoster(c))" disabled="@(IsInRoster(c.Id))">Add</button>
+ </td>
+ </tr>
+ }
+ </tbody>
+ </table>
+ <div class="mt-2">
+ <button class="btn btn-outline-secondary btn-sm" @onclick="ReloadCharacters">Reload DB list</button>
+ </div>
+ </div>
+
+ <!-- Right column: Roster (characters currently in this battle) with editable stats -->
+ <div class="col-md-8">
+ <h5>Battle Roster (editable)</h5>
+ <p class="text-muted">This list represents the characters currently participating in the battle. Edit stats here and Save to persist changes.</p>
+
+ <div class="mb-2">
+ <button class="btn btn-primary me-2" @onclick="SaveRoster">Save Roster</button>
+ <button class="btn btn-outline-secondary" @onclick="ClearRoster">Clear Roster</button>
+ </div>
+
+ <table class="table table-bordered table-sm">
+ <thead class="table-light">
+ <tr>
+ <th>Name</th>
+ <th>STR</th>
+ <th>DEX</th>
+ <th>CON</th>
+ <th>INT</th>
+ <th>SPD</th>
+ <th>PD</th>
+ <th>ED</th>
+ <th>REC</th>
+ <th>END</th>
+ <th>STUN</th>
+ <th>BODY</th>
+ <th>Actions</th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach (var c in roster)
+ {
+ var isActing = c.ActsInSegment(currentSegment);
+ <tr class="@(isActing ? "table-warning" : null)">
+ <td><input class="form-control form-control-sm" @bind="c.Name" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.STR" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.DEX" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.CON" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.INT" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.SPD" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.PD" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.ED" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.REC" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.END" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.STUN" /></td>
+ <td><InputNumber class="form-control form-control-sm" @bind-Value="c.BODY" /></td>
+ <td>
+ <button class="btn btn-success btn-sm me-1" @onclick="(() => SaveRosterCharacter(c))">Save</button>
+ <button class="btn btn-outline-secondary btn-sm me-1" @onclick="(() => ResetRosterCharacter(c))">Reset</button>
+ <button class="btn btn-danger btn-sm" @onclick="(() => RemoveFromRoster(c.Id))">Remove</button>
+ </td>
+ </tr>
+ }
+ </tbody>
+ </table>
+
+ </div>
+</div>
+
+@if (!string.IsNullOrEmpty(statusMessage))
+{
+ <div class="alert alert-info">@statusMessage</div>
+}
+
+@code {
+ // current combat segment1..12
+ private int currentSegment =1;
+
+ // characters loaded from DB
+ private List<Character> allCharacters = new();
+
+ // roster for current battle; initially empty as requested
+ private List<Character> roster = new();
+
+ private string statusMessage = string.Empty;
+
+ protected override void OnInitialized()
+ {
+ // load characters from repository into the available list
+ allCharacters = Repo.Load();
+ // roster intentionally starts empty; user adds from DB list
+ }
+
+ private void NextSegment()
+ {
+ currentSegment = currentSegment >=12 ?1 : currentSegment +1;
+ }
+
+ private void PreviousSegment()
+ {
+ currentSegment = currentSegment <=1 ?12 : currentSegment -1;
+ }
+
+ // Helper to check if a DB character is already in the roster
+ private bool IsInRoster(int charId) => roster.Any(r => r.Id == charId);
+
+ // Clone a Character into a fresh instance with the same Id and property values
+ // This avoids sharing references between the DB list and the roster while keeping Id for updates.
+ private Character CloneCharacter(Character src)
+ {
+ return new Character
+ {
+ Id = src.Id,
+ Name = src.Name,
+ STR = src.STR,
+ DEX = src.DEX,
+ CON = src.CON,
+ INT = src.INT,
+ EGO = src.EGO,
+ PRE = src.PRE,
+ OCV = src.OCV,
+ DCV = src.DCV,
+ OMCV = src.OMCV,
+ DMCV = src.DMCV,
+ SPD = src.SPD,
+ PD = src.PD,
+ ED = src.ED,
+ REC = src.REC,
+ END = src.END,
+ STUN = src.STUN,
+ BODY = src.BODY,
+ Power = src.Power,
+ Perks = src.Perks,
+ Skill = src.Skill,
+ Talents = src.Talents,
+ Complication = src.Complication
+ };
+ }
+
+ // Add a DB character to the roster as a cloned instance
+ private void AddToRoster(Character c)
+ {
+ if (IsInRoster(c.Id))
+ {
+ statusMessage = $"{c.Name} is already in the roster.";
+ return;
+ }
+ roster.Add(CloneCharacter(c));
+ statusMessage = $"Added {c.Name} to roster.";
+ }
+
+ // Remove from roster (does not delete from DB)
+ private void RemoveFromRoster(int id)
+ {
+ var existing = roster.FirstOrDefault(r => r.Id == id);
+ if (existing != null)
+ {
+ roster.Remove(existing);
+ statusMessage = $"Removed {existing.Name} from roster.";
+ }
+ }
+
+ // Save a single roster character to DB (update by Id)
+ private void SaveRosterCharacter(Character c)
+ {
+ try
+ {
+ Repo.Save(new List<Character> { c });
+ // Also refresh the DB list so the available list reflects changes
+ allCharacters = Repo.Load();
+ statusMessage = $"Saved {c.Name} to database.";
+ }
+ catch (Exception ex)
+ {
+ statusMessage = $"Error saving: {ex.Message}";
+ }
+ }
+
+ // Save the whole roster to DB
+ private void SaveRoster()
+ {
+ try
+ {
+ Repo.Save(roster);
+ // refresh DB list
+ allCharacters = Repo.Load();
+ statusMessage = "Roster saved to database.";
+ }
+ catch (Exception ex)
+ {
+ statusMessage = $"Error saving roster: {ex.Message}";
+ }
+ }
+
+ // Reset a roster character to the current DB values
+ private void ResetRosterCharacter(Character c)
+ {
+ if (c.Id ==0)
+ {
+ // unsaved local entry - just remove it from roster
+ roster.Remove(c);
+ statusMessage = "Removed unsaved local character.";
+ return;
+ }
+ var fresh = Repo.Load().FirstOrDefault(x => x.Id == c.Id);
+ if (fresh != null)
+ {
+ // copy values back into the roster instance
+ c.Name = fresh.Name;
+ c.STR = fresh.STR;
+ c.DEX = fresh.DEX;
+ c.CON = fresh.CON;
+ c.INT = fresh.INT;
+ c.EGO = fresh.EGO;
+ c.PRE = fresh.PRE;
+ c.OCV = fresh.OCV;
+ c.DCV = fresh.DCV;
+ c.OMCV = fresh.OMCV;
+ c.DMCV = fresh.DMCV;
+ c.SPD = fresh.SPD;
+ c.PD = fresh.PD;
+ c.ED = fresh.ED;
+ c.REC = fresh.REC;
+ c.END = fresh.END;
+ c.STUN = fresh.STUN;
+ c.BODY = fresh.BODY;
+ c.Power = fresh.Power;
+ c.Perks = fresh.Perks;
+ c.Skill = fresh.Skill;
+ c.Talents = fresh.Talents;
+ c.Complication = fresh.Complication;
+ statusMessage = $"Reset {fresh.Name} to DB values.";
+ }
+ }
+
+ // Reload DB list (available characters). Note: roster is preserved unless you clear it.
+ private void ReloadCharacters()
+ {
+ allCharacters = Repo.Load();
+ statusMessage = "Reloaded DB character list.";
+ }
+
+ // Clear roster entirely
+ private void ClearRoster()
+ {
+ roster.Clear();
+ statusMessage = "Roster cleared.";
+ }
+}
